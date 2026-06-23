@@ -1,0 +1,242 @@
+.stack {
+  position: relative;
+  background: var(--bone);
+}
+
+/*
+  Slanted image mask (not applied to text):
+  top    — (0,0) → (100%, 16.667%)
+  bottom — (0, 83.333%) → (100%, 100%)
+*/
+.clip {
+  --slice-top-right: 16.6667%;
+  --slice-bottom-left: 83.3333%;
+  --slice: polygon(
+    0 0,
+    100% var(--slice-top-right),
+    100% 100%,
+    0 var(--slice-bottom-left)
+  );
+
+  position: absolute;
+  inset: 0;
+  clip-path: var(--slice);
+  -webkit-clip-path: var(--slice);
+  overflow: hidden;
+}
+
+.clipFirst {
+  --slice: polygon(0 0, 100% 0, 100% 100%, 0 var(--slice-bottom-left));
+}
+
+.clipLast {
+  --slice: polygon(0 0, 100% var(--slice-top-right), 100% 100%, 0 100%);
+}
+
+.layer {
+  position: relative;
+  height: clamp(520px, 72vh, 780px);
+  /* seam: layers meet at the diagonal with a 4px bone gap */
+  margin-top: calc(clamp(520px, 72vh, 780px) * -0.166667 + 4px);
+  cursor: pointer;
+  transition:
+    transform 0.55s var(--ease-out),
+    filter 0.45s ease;
+}
+
+.layer:first-child {
+  margin-top: 0;
+}
+
+.layerLast {
+  /* decor sits flush over rug, extra height + room for fade */
+  height: clamp(560px, 78vh, 860px);
+  margin-top: calc(clamp(520px, 72vh, 780px) * -0.166667 + 4px);
+  margin-bottom: 0;
+}
+
+.stack:not(:hover) .layer,
+.stack:hover .layer:not(:hover) {
+  filter: brightness(0.92);
+}
+
+.layer:hover {
+  transform: scale(1.012);
+  filter: brightness(1);
+  z-index: 20;
+}
+
+.inner {
+  position: absolute;
+  inset: 0;
+}
+
+.inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s var(--ease-out);
+}
+
+.layer:hover .inner img {
+  transform: scale(1.03);
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    165deg,
+    rgba(12, 10, 8, 0.4) 0%,
+    rgba(12, 10, 8, 0.06) 50%,
+    rgba(12, 10, 8, 0.35) 100%
+  );
+  pointer-events: none;
+}
+
+.clipLast .scrim {
+  background: linear-gradient(
+    165deg,
+    rgba(12, 10, 8, 0.4) 0%,
+    rgba(12, 10, 8, 0.06) 45%,
+    rgba(12, 10, 8, 0.55) 78%,
+    rgba(242, 239, 232, 0.95) 100%
+  );
+}
+
+.label {
+  position: absolute;
+  z-index: 3;
+  top: clamp(24px, 4vh, 48px);
+  left: clamp(20px, 4vw, 48px);
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--bone);
+  padding: 10px 18px;
+  background: rgba(12, 10, 8, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(12px) saturate(1.1);
+  backdrop-filter: blur(12px) saturate(1.1);
+  pointer-events: none;
+}
+
+/* Text sits in the upper safe zone — above the bottom diagonal cut */
+.copy {
+  position: absolute;
+  z-index: 3;
+  top: clamp(88px, 14vh, 128px);
+  left: clamp(20px, 4vw, 48px);
+  max-width: min(38ch, 52vw);
+  color: var(--bone);
+  opacity: 0.94;
+  transform: translateY(4px);
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s var(--ease-out);
+  pointer-events: none;
+}
+
+.layerLast .copy {
+  top: auto;
+  bottom: clamp(72px, 12vh, 120px);
+}
+
+.layer:hover .copy {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.num {
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: #e7d2ad;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.title {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 2.8vw, 2.4rem);
+  font-weight: 500;
+  line-height: 1.1;
+  margin: 0 0 12px;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.5);
+}
+
+.description {
+  font-size: clamp(0.9rem, 1.1vw, 1.02rem);
+  line-height: 1.65;
+  color: rgba(242, 239, 232, 0.92);
+  margin: 0;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.5);
+}
+
+/* Smooth hand-off into the next section */
+.outro {
+  height: clamp(80px, 14vh, 160px);
+  margin-top: -1px;
+  background: linear-gradient(
+    180deg,
+    rgba(242, 239, 232, 0) 0%,
+    var(--bone) 55%,
+    var(--bone) 100%
+  );
+  pointer-events: none;
+}
+
+@media (max-width: 720px) {
+  .layer,
+  .layerLast {
+    height: clamp(400px, 62vh, 520px);
+    margin-top: clamp(16px, 3vw, 24px);
+    clip-path: none;
+  }
+
+  .layer:first-child {
+    margin-top: 0;
+  }
+
+  .clip,
+  .clipFirst,
+  .clipLast {
+    clip-path: none;
+    -webkit-clip-path: none;
+    border-radius: 2px;
+  }
+
+  .layer:hover {
+    transform: none;
+  }
+
+  .stack:not(:hover) .layer,
+  .stack:hover .layer:not(:hover) {
+    filter: none;
+  }
+
+  .copy,
+  .layerLast .copy {
+    top: clamp(80px, 12vh, 110px);
+    bottom: auto;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer,
+  .inner img,
+  .copy {
+    transition: none;
+  }
+
+  .layer:hover {
+    transform: none;
+  }
+
+  .layer:hover .inner img {
+    transform: none;
+  }
+}
