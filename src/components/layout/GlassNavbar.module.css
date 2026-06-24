@@ -33,9 +33,10 @@
 }
 
 .logo {
-  height: 36px;
+  height: 56px;
   width: auto;
   flex-shrink: 0;
+  display: block;
 }
 
 .navLinks {
@@ -140,6 +141,6 @@
 
 @media (max-width: 620px) {
   .logo {
-    height: 30px;
+    height: 42px;
   }
 }
