@@ -25,6 +25,11 @@ export function ApproachSection() {
         <motion.p className={styles.cta} variants={fadeUp}>
           {site.approach.cta}
         </motion.p>
+        <motion.div className={styles.buttonWrap} variants={fadeUp}>
+          <a className="btn" href={site.approach.button.href}>
+            {site.approach.button.label}
+          </a>
+        </motion.div>
       </motion.div>
     </section>
   );

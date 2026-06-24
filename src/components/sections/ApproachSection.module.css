@@ -24,3 +24,7 @@
   color: var(--walnut);
   margin: 0;
 }
+
+.buttonWrap {
+  margin-top: clamp(32px, 5vw, 44px);
+}

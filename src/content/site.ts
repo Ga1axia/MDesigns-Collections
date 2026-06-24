@@ -89,6 +89,10 @@ export const site = {
     title: "Our Approach",
     lead: "We do not believe in off-the-shelf luxury. Every engagement begins with listening, understanding how you live, what moves you, and what you envision for your space. From there, our team of designers and master craftspeople bring together the finest materials, techniques, and creative vision to realise something that is entirely, unmistakably yours.",
     cta: "Whether you are building from the ground up, renovating a storied home, or simply reimagining a single room, M Designs Collections is your partner, from foundation to finish.",
+    button: {
+      label: "Begin a Conversation",
+      href: "#contact",
+    },
   },
   footer: {
     copyright: `© ${new Date().getFullYear()} M Designs Collections. All rights reserved.`,
