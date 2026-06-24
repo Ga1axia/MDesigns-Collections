@@ -25,7 +25,6 @@ export const navLinks = [
   { label: "Windows & Doors", href: "#windows-doors" },
   { label: "Rugs", href: "#rugs" },
   { label: "Décor", href: "#decor" },
-  { label: "Atelier", href: "#approach" },
   { label: "Contact", href: "#contact" },
 ] as const;
 
