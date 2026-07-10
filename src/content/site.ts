@@ -1,24 +1,20 @@
 import roomSet1 from "../../Images/RoomSet1.png";
-import roomSet2 from "../../Images/RoomSet2.png";
-import roomSet4 from "../../Images/RoomSet4.jpeg";
 import doorDemo from "../../Images/DoorDemo.jpeg";
 import rugDemo from "../../Images/RugDemo.jpeg";
 import decorDemo from "../../Images/DecorDemo.jpeg";
+import heroBg from "../../Images/AdobeStock_2000794407.jpeg";
 import logoWhite from "../../logos/M-Designs-Collections-Logo-WhiteText-Transparent-6968px.png";
 import logoBlack from "../../logos/M-Designs-Collections-Logo-BlackText-Transparent-9600px.png";
 
 export const assets = {
   roomSet1,
-  roomSet2,
-  roomSet4,
   doorDemo,
   rugDemo,
   decorDemo,
+  heroBg,
   logoWhite,
   logoBlack,
 } as const;
-
-export const heroImages = [roomSet1, roomSet2, roomSet4] as const;
 
 export const navLinks = [
   { label: "Furniture", href: "#furniture" },

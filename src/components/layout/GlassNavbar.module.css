@@ -22,18 +22,18 @@
 
 .glassNav:hover,
 .glassNav.scrolled {
-  background: rgba(255, 255, 255, 0.08);
-  border-bottom-color: rgba(255, 255, 255, 0.12);
+  background: rgba(28, 22, 16, 0.58);
+  border-bottom-color: rgba(255, 255, 255, 0.18);
   -webkit-backdrop-filter: blur(18px) saturate(1.2);
   backdrop-filter: blur(18px) saturate(1.2);
 }
 
 .glassNav.scrolled {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(28, 22, 16, 0.68);
 }
 
 .logo {
-  height: 56px;
+  height: 62px;
   width: auto;
   flex-shrink: 0;
   display: block;
@@ -141,6 +141,6 @@
 
 @media (max-width: 620px) {
   .logo {
-    height: 42px;
+    height: 46px;
   }
 }
